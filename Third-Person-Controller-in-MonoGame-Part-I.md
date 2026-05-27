@@ -302,8 +302,11 @@ protected override void Draw(GameTime gameTime)
 ```
 
 The camera transformation is calculated in stages.
+
 First, the character's transformation `heroTransform` is calculated.
+
 Then, on its basis, `cameraMountTransform` is calculated. It is offset by 1 on the Y axis (cameraMountOffset) to be at the head level.
+
 After that, `cameraTransform` is calculated. It is offset by -5 on the Y axis and rotated 180 degrees to always look at the character's back from a distance.
 
 ## Why the View Matrix is Inverted
