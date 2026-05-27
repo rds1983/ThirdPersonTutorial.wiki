@@ -207,7 +207,7 @@ In MonoGame/XNA, matrices are multiplied left to right, so the object is first s
 
 ---
 
-# Hero, Camera Mount, and Camera
+## Hero, Camera Mount, and Camera
 
 I warn you right away that this is the most complex section in the tutorial.
 
