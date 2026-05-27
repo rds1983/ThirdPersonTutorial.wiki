@@ -51,14 +51,7 @@ In the first part, the hero will be represented as a capsule. We will implement 
 
 The final result will look like this:
 
-<iframe width="560" height="315"
-src="https://www.youtube.com/embed/2q7iwsYWtbU?si=nqTzIYfrRmgds7mH"
-title="YouTube video player"
-frameborder="0"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-referrerpolicy="strict-origin-when-cross-origin"
-allowfullscreen>
-</iframe>
+https://github.com/user-attachments/assets/1e2ff661-c444-4e37-a3e7-44ada9612a67
 
 In the following parts, we will replace the capsule with a full-featured character model and add animations.
 
@@ -226,9 +219,7 @@ We want to get a classic third-person camera that:
 
 In other words, we want such a construction:
 
-```text
-[ There will be a diagram here ]
-```
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/f5a43aed-bcfa-4191-b2fa-47f4a8a176a5" />
 
 It consists of 3 objects:
 - `Hero` (capsule) - the character
@@ -270,7 +261,7 @@ private const float FarPlaneDistance = 1000.0f;
 private const float ViewAngle = 60.0f;
 ```
 
-Now we can implement `Draw`:
+Now we can implement `Draw`, in which the entire transformation hierarchy will be calculated:
 
 ```csharp
 protected override void Draw(GameTime gameTime)
@@ -300,7 +291,7 @@ protected override void Draw(GameTime gameTime)
 	var cameraMountTransform = ToMatrix(cameraMountOffset, Vector3.One, 0, _cameraMountPitch, 0) * heroTransform;
 
 	var cameraOffset = new Vector3(0, 0, -5); // Camera is 5 units behind the mount
-	var cameraTransform = ToMatrix(cameraOffset, Vector3.One, 180, 0, 0) * cameraMountTransform; // Rotate 180 degrees to look back at the hero
+	var cameraTransform = ToMatrix(cameraOffset, Vector3.One, 180, 0, 0) * cameraMountTransform; // Rotate 180 degrees to look at the back of the hero
 
 	_basicEffect.View = Matrix.Invert(cameraTransform);
 
@@ -311,9 +302,9 @@ protected override void Draw(GameTime gameTime)
 ```
 
 The camera transformation is calculated in stages.
-First, the character's transformation heroTransform is calculated.
-Then, on its basis, cameraMountTransform is calculated. It is offset by 1 on the Y axis (cameraMountOffset) to be at the head level.
-After that, cameraTransform is calculated. It is offset by -5 on the Y axis and rotated 180 degrees to always look at the character's back from a distance.
+First, the character's transformation `heroTransform` is calculated.
+Then, on its basis, `cameraMountTransform` is calculated. It is offset by 1 on the Y axis (cameraMountOffset) to be at the head level.
+After that, `cameraTransform` is calculated. It is offset by -5 on the Y axis and rotated 180 degrees to always look at the character's back from a distance.
 
 ## Why the View Matrix is Inverted
 
@@ -337,9 +328,7 @@ Therefore, to obtain the `View Matrix`, it is necessary to invert the world tran
 
 If we run the game now, we will get the following picture:
 
-```text
-[ There will be a screenshot here ]
-```
+<img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/f7bf516d-3c23-4228-93bd-92dca832089e" />
 
 Rendering is already working, but the camera remains stationary for now.
 
@@ -387,9 +376,8 @@ protected override void Update(GameTime gameTime)
 The code itself is quite obvious. We change the previously set _heroYaw and _cameraMountPitch by the corresponding changes in the mouse coordinates (horizontal for _heroYaw and vertical for _cameraMountPitch).
 
 Let's run the game and make sure the camera rotation works:
-```text
-[There will be a gif of camera rotation here]
-```
+
+https://github.com/user-attachments/assets/83ca49c0-d689-4732-afe3-f7a32f4f65b5
 
 ## Character Movement
 Let's add a constant that denotes the speed of movement:
@@ -417,12 +405,11 @@ else if (keyboard.IsKeyDown(Keys.D))
 _heroPosition += velocity;
 ```
 
-Here we calculate the Hero's transformation matrix to get the Forward vector from it (needed for forward-backward movement) and Right (for left-right movement).
+Here we calculate the Hero's transformation matrix to get the Forward vector from it (needed for forward-backward movement) and Right (for left-right movement). Then we use these vectors to calculate the character's new position.
 
 Let's run the game and make sure the character movement works:
-```text
-[There will be a gif of camera rotation here]
-```
+
+https://github.com/user-attachments/assets/9a78096f-0cf8-4c99-91b5-c0a5ffa937ba
 
 ## Jumping
 The last thing we will add is jumping.
