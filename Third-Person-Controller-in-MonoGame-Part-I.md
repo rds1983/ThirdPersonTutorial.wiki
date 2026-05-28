@@ -215,7 +215,7 @@ We want to get a classic third-person camera that:
 
 - Always follows the character
 - Allows rotating the character with the mouse horizontally
-- Allows tilting the camera up and down (as in most modern games)
+- Allows tilting the camera up and down
 
 In other words, we want such a construction:
 
