@@ -113,7 +113,7 @@ private DrMesh _meshHero;
 private Vector3 _heroPosition;
 ```
 
-`DrMesh` is a class from `DigitalRiseModel`. Essentially it is an analogue of the regular `Mesh` from MonoGame.
+`DrMesh` is a class from `DigitalRiseModel`. Essentially it is an analogue of the regular `ModelMesh` from MonoGame.
 
 Now let's implement `LoadContent`:
 
