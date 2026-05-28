@@ -323,8 +323,6 @@ The `View Matrix` is not the transform of the camera.
 
 Rather, it is a matrix that transforms the world relative to the camera.
 
-In other words, the camera in 3D graphics actually "moves the world" around the observer.
-
 Therefore, to obtain the `View Matrix`, it is necessary to invert the world transformation of the camera.
 
 ## Intermediate Result
