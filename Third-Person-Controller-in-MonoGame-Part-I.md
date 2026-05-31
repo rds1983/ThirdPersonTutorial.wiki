@@ -69,7 +69,7 @@ It will automatically pull in `XNAssets` as well.
 
 Download this archive:
 
-https://github.com/rds1983/ThirdPersonTutorial/raw/refs/heads/master/Step1-Capsule/Assets.zip
+[Assets.zip](https://github.com/user-attachments/files/28432537/Assets.zip)
 
 Then unpack it (it contains only one file `checker.dds`) into your project folder and add the following code to `.csproj`:
 
