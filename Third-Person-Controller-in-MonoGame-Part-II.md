@@ -165,6 +165,7 @@ private void DrawMesh(DrMesh mesh, Matrix world, Color color, Texture2D texture)
 ### Intermediate Result
 
 The result of our refactoring is available here:
+
 [https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step2-Refactor/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step2-Refactor/MyGame.cs)
 
 ---
@@ -320,6 +321,7 @@ Now the model stands exactly on the ground:
 <img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/ecf67be4-83f2-473d-a4a2-4b7b15f5d90a" />
 
 **New MyGame.cs**:
+
 [https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step3-Model/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step3-Model/MyGame.cs)
 
 ---
@@ -355,6 +357,7 @@ The model will now play the Idle animation on loop:
 <img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/9814a0b9-ed86-435b-9f62-859acd033ad1" />
 
 **New MyGame.cs:**
+
 [https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step4-AnimationController/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step4-AnimationController/MyGame.cs)
 
 ---
@@ -472,6 +475,7 @@ Btw, the running looks ok too:
 https://github.com/user-attachments/assets/a5e1fa1c-2ffc-48d3-82ab-b37dc6f560b6
 
 **New MyGame.cs:**
+
 [https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step5-BasicAnimations/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step5-BasicAnimations/MyGame.cs)
 ---
 
@@ -532,6 +536,7 @@ This was tuned manually for this particular model. Then we apply the spine bone'
 The tutorial is complete. The game should now match the video shown at the beginning of the article.
 
 **Final MyGame.cs:**
+
 [[ThirdPersonTutorial/Step6-SwordOnBack/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step6-SwordOnBack/MyGame.cs)](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step6-SwordOnBack/MyGame.cs)
 
 In the next part, we will explore animation blending and add the ability to draw, sheathe, and swing the sword.
