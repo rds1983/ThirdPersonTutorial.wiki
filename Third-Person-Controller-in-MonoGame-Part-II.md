@@ -477,6 +477,7 @@ https://github.com/user-attachments/assets/a5e1fa1c-2ffc-48d3-82ab-b37dc6f560b6
 **New MyGame.cs:**
 
 [https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step5-BasicAnimations/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step5-BasicAnimations/MyGame.cs)
+
 ---
 
 ## Attaching the Sword to the Back
@@ -537,6 +538,6 @@ The tutorial is complete. The game should now match the video shown at the begin
 
 **Final MyGame.cs:**
 
-[[ThirdPersonTutorial/Step6-SwordOnBack/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step6-SwordOnBack/MyGame.cs)](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step6-SwordOnBack/MyGame.cs)
+[https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step6-SwordOnBack/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step6-SwordOnBack/MyGame.cs)
 
 In the next part, we will explore animation blending and add the ability to draw, sheathe, and swing the sword.
