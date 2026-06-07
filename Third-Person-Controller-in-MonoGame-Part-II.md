@@ -486,6 +486,14 @@ Download the next [Assets.zip](https://github.com/user-attachments/files/2868321
 
 The approach is straightforward: we pick one of the character's bones and apply its transformation to the sword model.
 
+Let's go to the code.
+Add a constant:
+```csharp
+// Sword local transform: position offset (-12, 0, -20), scale 16x, rotated 180 degrees on Z axis (sheathed on back)
+private static readonly Matrix _swordSheathedTransform = ToMatrix(new Vector3(-12, 0, -20), new Vector3(16), 0, 0, 180);
+```
+This is a manually tuned local transform for the sword attached to the back.
+
 Add fields:
 
 ```csharp
@@ -522,11 +530,9 @@ var swordTransform =
 DrawModel(_modelSword, swordTransform);
 ```
 
-First we apply a local transform to the sword model:
-```csharp
-ToMatrix(new Vector3(-12, 0, -20), new Vector3(16), 0, 0, 180)
-```
-This was tuned manually for this particular model. Then we apply the spine bone's transform, and then the full character transform. The result: the sword ends up on the character's back:
+First, we apply the previously introduced local transform to the model. Then we apply the spine bone's transform. And finally, the full character transform. 
+
+The sword ends up on the character's back:
 
 <img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/a75f08b2-23dd-4072-bff4-bb7290a55d5e" />
 
