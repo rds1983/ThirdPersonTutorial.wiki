@@ -6,16 +6,19 @@ The first part is available here: [[Third Person Controller in MonoGame Part I]]
 
 In this part we will replace the character capsule with an animated model and attach a sword to the character's back.
 
+
+https://github.com/user-attachments/assets/cdab1864-4da8-441b-9a44-326d027214e3
+
 To understand the material, you need to be familiar with what glTF/GLB is and how skeletal animation works. There is plenty of information on this topic online. For example, the article on LearnOpenGL:
 - [LearnOpenGL — Skeletal Animation](https://learnopengl.com/Guest-Articles/2020/Skeletal-Animation)
-
 ---
 
 ## Combining FBX Animations into a Single glTF Model (Optional Chapter)
 
 This chapter is optional for the tutorial, since a ready-made glTF model with all the necessary animations will be provided.
 
-However, if you want to create your own animated model based on Mixamo, it will be useful to watch the video where the required animations are first downloaded and then combined in Blender and exported as GLB (the binary version of glTF).
+However, if you want to create your own animated model based on Mixamo, it will be useful to watch the video where the required animations are first downloaded and then combined in Blender and exported as GLB (the binary version of glTF): 
+https://youtu.be/14G3tAkZYMw?si=kku5mKTtiKiach63
 
 Keep the following points in mind:
 
@@ -23,7 +26,6 @@ Keep the following points in mind:
 - Make sure the **"In Place"** checkbox is enabled. Some animations don't have this option — it can be fixed in Blender using the **In Placer** add-on
 - In Blender, first import the FBX file downloaded with "With Skin" (i.e., the base model), then import all the others
 - Don't forget to delete all Armatures except the base model's armature after pressing the **"Push Down Action"** buttons
-
 ---
 
 ## Starting Point
@@ -31,8 +33,8 @@ Keep the following points in mind:
 We will continue from where we left off at the end of the previous part.
 
 If you no longer have the source code from that tutorial, you can get it here:
-[[ThirdPersonTutorial/Step1-Capsule at master · rds1983/ThirdPersonTutorial](https://github.com/rds1983/ThirdPersonTutorial/tree/master/Step1-Capsule)](https://github.com/rds1983/ThirdPersonTutorial/tree/master/Step1-Capsule)
 
+[https://github.com/rds1983/ThirdPersonTutorial/tree/master/Step1-Capsule](https://github.com/rds1983/ThirdPersonTutorial/tree/master/Step1-Capsule)
 ---
 
 ## Minor Changes
@@ -51,7 +53,8 @@ Remove the code that initializes `DirectionalLight0` in `_basicEffect` and repla
 _basicEffect.EnableDefaultLighting();
 ```
 
-This will make the scene better lit.
+This will make the scene better lit:
+<img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/6667e59e-d321-49dc-93b4-15b00235a2c7" />
 
 ### Refactoring Update
 
@@ -159,13 +162,13 @@ private void DrawMesh(DrMesh mesh, Matrix world, Color color, Texture2D texture)
 ### Intermediate Result
 
 The result of our refactoring is available here:
-[[ThirdPersonTutorial/Step2-Refactor/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step2-Refactor/MyGame.cs)](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step2-Refactor/MyGame.cs)
+[https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step2-Refactor/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step2-Refactor/MyGame.cs)
 
 ---
 
 ## Replacing the Capsule with a Model
 
-Download **Assets.zip** and extract it into the project folder. The archive contains only the glTF character model.
+Download [Assets.zip](https://github.com/user-attachments/files/28683120/Assets.zip) and extract it into the project folder. The archive contains only the glTF character model.
 
 Now let's go to the code.
 
@@ -298,17 +301,21 @@ protected override void Draw(GameTime gameTime)
 }
 ```
 
-After running the game, the capsule is replaced by the model. However, it floats slightly above the ground because `DefaultY` is set to `1`. Change it to `0`:
+After running the game, the capsule is replaced by the model:
+<img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/a31178e4-4ef5-4985-b73e-df538a244225" />
+
+However, it floats slightly above the ground because `DefaultY` is set to `1`. Change it to `0`:
 
 ```csharp
 // Hero ground height
 private const float DefaultY = 0;
 ```
 
-Now the model stands exactly on the ground.
+Now the model stands exactly on the ground:
+<img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/ecf67be4-83f2-473d-a4a2-4b7b15f5d90a" />
 
-**Current MyGame.cs:**
-[[ThirdPersonTutorial/Step3-Model/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step3-Model/MyGame.cs)](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step3-Model/MyGame.cs)
+**New MyGame.cs**:
+[https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step3-Model/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step3-Model/MyGame.cs)
 
 ---
 
@@ -338,10 +345,11 @@ Finally, add one line to the `Update` method:
 _player.Update(gameTime.ElapsedGameTime);
 ```
 
-The model will now play the Idle animation on loop.
+The model will now play the Idle animation on loop:
+<img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/9814a0b9-ed86-435b-9f62-859acd033ad1" />
 
-**Updated MyGame.cs:**
-[[ThirdPersonTutorial/Step4-AnimationController/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step4-AnimationController/MyGame.cs)](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step4-AnimationController/MyGame.cs)
+**New MyGame.cs:**
+[https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step4-AnimationController/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step4-AnimationController/MyGame.cs)
 
 ---
 
@@ -416,7 +424,8 @@ private void ProcessKeyboard()
 
 Animation switching is handled by `CrossfadeToClip`. We could call `StartClip` as in `LoadContent`, but that would cause abrupt cuts between animations. `CrossfadeToClip` transitions smoothly over the specified time — in our case, `AnimationCrossfadeDelay` (200 ms).
 
-If we run the game now, everything works more or less correctly — except for the landing, since the transition to the Idle animation only begins at the moment of landing.
+If we run the game now, everything works more or less correctly — except for the landing, since the transition to the Idle animation only begins at the moment of landing:
+https://github.com/user-attachments/assets/e89e7a79-5341-4db6-a39f-6824fb537af4
 
 We want the landing animation to start while the character is still falling and approaching the ground. Rewrite `UpdateJump`:
 
@@ -447,16 +456,19 @@ private void UpdateJump()
 }
 ```
 
-We compute `jumpVelocity` to determine whether the character is falling (`jumpVelocity < 0`). If falling and the character has dropped below height 2, we start the landing animation.
+We compute `jumpVelocity` to determine whether the character is falling (`jumpVelocity < 0`). If falling and the character has dropped below height 2, we start the landing animation. Now it looks ok:
+https://github.com/user-attachments/assets/ad9a6e8f-9774-47c0-baae-eaa821ff9404
 
-**Updated MyGame.cs:**
-[[ThirdPersonTutorial/Step5-BasicAnimations/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step5-BasicAnimations/MyGame.cs)](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step5-BasicAnimations/MyGame.cs)
+Btw, the running looks ok too:
+https://github.com/user-attachments/assets/a5e1fa1c-2ffc-48d3-82ab-b37dc6f560b6
 
+**New MyGame.cs:**
+[https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step5-BasicAnimations/MyGame.cs](https://github.com/rds1983/ThirdPersonTutorial/blob/master/Step5-BasicAnimations/MyGame.cs)
 ---
 
 ## Attaching the Sword to the Back
 
-Download the next **Assets.zip** and extract it into the project folder. It contains the sword model.
+Download the next [Assets.zip](https://github.com/user-attachments/files/28683215/Assets.zip) and extract it into the project folder. It contains the sword model.
 
 The approach is straightforward: we pick one of the character's bones and apply its transformation to the sword model.
 
@@ -500,7 +512,8 @@ First we apply a local transform to the sword model:
 ```csharp
 ToMatrix(new Vector3(-12, 0, -20), new Vector3(16), 0, 0, 180)
 ```
-This was tuned manually for this particular model. Then we apply the spine bone's transform, and then the full character transform. The result: the sword ends up on the character's back.
+This was tuned manually for this particular model. Then we apply the spine bone's transform, and then the full character transform. The result: the sword ends up on the character's back:
+<img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/a75f08b2-23dd-4072-bff4-bb7290a55d5e" />
 
 ---
 
