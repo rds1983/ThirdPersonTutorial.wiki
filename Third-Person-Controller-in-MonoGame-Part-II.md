@@ -6,11 +6,11 @@ The first part is available here: [[Third Person Controller in MonoGame Part I]]
 
 In this part we will replace the character capsule with an animated model and attach a sword to the character's back.
 
-
 https://github.com/user-attachments/assets/cdab1864-4da8-441b-9a44-326d027214e3
 
 To understand the material, you need to be familiar with what glTF/GLB is and how skeletal animation works. There is plenty of information on this topic online. For example, the article on LearnOpenGL:
 - [LearnOpenGL — Skeletal Animation](https://learnopengl.com/Guest-Articles/2020/Skeletal-Animation)
+
 ---
 
 ## Combining FBX Animations into a Single glTF Model (Optional Chapter)
@@ -26,6 +26,7 @@ Keep the following points in mind:
 - Make sure the **"In Place"** checkbox is enabled. Some animations don't have this option — it can be fixed in Blender using the **In Placer** add-on
 - In Blender, first import the FBX file downloaded with "With Skin" (i.e., the base model), then import all the others
 - Don't forget to delete all Armatures except the base model's armature after pressing the **"Push Down Action"** buttons
+
 ---
 
 ## Starting Point
@@ -35,6 +36,7 @@ We will continue from where we left off at the end of the previous part.
 If you no longer have the source code from that tutorial, you can get it here:
 
 [https://github.com/rds1983/ThirdPersonTutorial/tree/master/Step1-Capsule](https://github.com/rds1983/ThirdPersonTutorial/tree/master/Step1-Capsule)
+
 ---
 
 ## Minor Changes
@@ -54,6 +56,7 @@ _basicEffect.EnableDefaultLighting();
 ```
 
 This will make the scene better lit:
+
 <img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/6667e59e-d321-49dc-93b4-15b00235a2c7" />
 
 ### Refactoring Update
@@ -302,6 +305,7 @@ protected override void Draw(GameTime gameTime)
 ```
 
 After running the game, the capsule is replaced by the model:
+
 <img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/a31178e4-4ef5-4985-b73e-df538a244225" />
 
 However, it floats slightly above the ground because `DefaultY` is set to `1`. Change it to `0`:
@@ -312,6 +316,7 @@ private const float DefaultY = 0;
 ```
 
 Now the model stands exactly on the ground:
+
 <img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/ecf67be4-83f2-473d-a4a2-4b7b15f5d90a" />
 
 **New MyGame.cs**:
@@ -346,6 +351,7 @@ _player.Update(gameTime.ElapsedGameTime);
 ```
 
 The model will now play the Idle animation on loop:
+
 <img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/9814a0b9-ed86-435b-9f62-859acd033ad1" />
 
 **New MyGame.cs:**
@@ -425,6 +431,7 @@ private void ProcessKeyboard()
 Animation switching is handled by `CrossfadeToClip`. We could call `StartClip` as in `LoadContent`, but that would cause abrupt cuts between animations. `CrossfadeToClip` transitions smoothly over the specified time — in our case, `AnimationCrossfadeDelay` (200 ms).
 
 If we run the game now, everything works more or less correctly — except for the landing, since the transition to the Idle animation only begins at the moment of landing:
+
 https://github.com/user-attachments/assets/e89e7a79-5341-4db6-a39f-6824fb537af4
 
 We want the landing animation to start while the character is still falling and approaching the ground. Rewrite `UpdateJump`:
@@ -457,9 +464,11 @@ private void UpdateJump()
 ```
 
 We compute `jumpVelocity` to determine whether the character is falling (`jumpVelocity < 0`). If falling and the character has dropped below height 2, we start the landing animation. Now it looks ok:
+
 https://github.com/user-attachments/assets/ad9a6e8f-9774-47c0-baae-eaa821ff9404
 
 Btw, the running looks ok too:
+
 https://github.com/user-attachments/assets/a5e1fa1c-2ffc-48d3-82ab-b37dc6f560b6
 
 **New MyGame.cs:**
@@ -513,6 +522,7 @@ First we apply a local transform to the sword model:
 ToMatrix(new Vector3(-12, 0, -20), new Vector3(16), 0, 0, 180)
 ```
 This was tuned manually for this particular model. Then we apply the spine bone's transform, and then the full character transform. The result: the sword ends up on the character's back:
+
 <img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/a75f08b2-23dd-4072-bff4-bb7290a55d5e" />
 
 ---
